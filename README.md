@@ -105,6 +105,35 @@ Each round, four reviewers read the paper and the files behind it — one for me
 - **Numbers from files.** Results enter the paper from result files, and a final check compares every typed number against them.
 - **Written as it happens — and checked.** Questions, choices, solo judgments, searches, attempts, reviews are logged during the run in a fixed format. A small script checks that a stage's records exist before the next stage starts, and produces the counts the report uses. Times come from the system clock, never from estimation.
 
+## What a run looks like
+
+Numbers from the first full study run with CoPaper (an image-retrieval method study, one CPU-only laptop, depth *Full*):
+
+| | |
+|---|---|
+| Wall time, topic to end of review | 13 h 45 min (9 h 21 min of it the overnight experiment) |
+| Decisions put to the human | 40, of which 22 in the plan stage |
+| Judgments the agent made alone and logged | 16 |
+| Searches / citations verified | 13 / 14 |
+| Reviewer runs | 11 — one experiment audit, four reviews, four re-reviews, two cold reads |
+| Review findings | 20 in round one, 18 new in round two |
+| How round-one findings were closed | 14 fixed, 3 stated as limitations, 2 rebutted, 1 noted |
+| Final recommendation | borderline |
+
+What the reviewers caught that the author agent had not: a missing line of direct prior work that narrowed the novelty claim, a headline number that came almost entirely from one condition, and a resolution mismatch in a baseline that needed a control experiment.
+
+### Known issues from that run
+
+These are not fixed in v0.1.0.
+
+- **Resume is not seed-safe.** The evaluation script restarted its random stream when a run was interrupted and resumed, so part of the query set could not be regenerated from the seed alone. Seed each item separately.
+- **Silent fallbacks get frozen.** A missing package made a baseline fall back to a different implementation, and the fallback was frozen with the plan. Check dependencies before freezing and fail loudly.
+- **Analysis scripts were outside the freeze.** Only the evaluation code was checksummed. The audit caught it; the analysis scripts were pinned afterwards.
+- **Post hoc experiments were not always written to the experiment journal.**
+- **The agent called the internal freeze a "pre-registration".** It is a checksummed plan in the repository, not a public registry entry.
+- **When no reviewer model is named, reviewers run on the author's model.** Name a different one if you can.
+- **Long runs need the machine kept awake.** An operating-system update restarted the machine mid-run.
+
 ## Paper format
 
 CoPaper ships no venue template. In stage 3 it asks:
