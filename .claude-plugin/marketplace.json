@@ -1,0 +1,21 @@
+{
+  "name": "copaper",
+  "metadata": {
+    "description": "Takes one study from topic to paper with you, one decision at a time."
+  },
+  "owner": {
+    "name": "Jimicro"
+  },
+  "plugins": [
+    {
+      "name": "copaper",
+      "description": "Research partner skill: topic, survey, plan, experiments, review, conclusions, paper. One adaptive question at a time, separate reviewer agents, and a research-automation report built from the run's logs.",
+      "author": {
+        "name": "Jimicro"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Jimicro/CoPaper"
+    }
+  ]
+}

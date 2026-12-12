@@ -1,0 +1,5 @@
+dist/
+*.skill
+.DS_Store
+Thumbs.db
+run/

@@ -1,0 +1,12 @@
+{
+  "name": "copaper",
+  "version": "0.1.0",
+  "description": "Research partner skill. Takes one small empirical study from topic to paper with the user: one adaptive question at a time, a frozen evaluation, separate reviewer agents, a decision log, and a research-automation report built from the logs.",
+  "author": {
+    "name": "Jimicro"
+  },
+  "homepage": "https://github.com/Jimicro/CoPaper",
+  "repository": "https://github.com/Jimicro/CoPaper",
+  "license": "MIT",
+  "keywords": ["research", "paper", "experiments", "peer-review", "human-in-the-loop", "machine-learning", "automation", "copaper"]
+}
